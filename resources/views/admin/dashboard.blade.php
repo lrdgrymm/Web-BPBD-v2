@@ -1,205 +1,123 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Admin')
+@section('title', 'Dashboard')
+@section('subtitle', 'Ringkasan data dan akses cepat')
 
 @section('content')
 
-{{-- 1. Welcome Banner --}}
-<div class="relative bg-gradient-to-r from-emerald-800 to-teal-700 rounded-3xl p-8 md:p-10 text-white mb-10 overflow-hidden shadow-xl shadow-emerald-900/20">
-    <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 w-40 h-40 bg-emerald-400/10 rounded-full blur-2xl -ml-10 -mb-10 pointer-events-none"></div>
-
-    <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+{{-- WELCOME CARD --}}
+<div class="relative overflow-hidden bg-gradient-to-r from-brand-600 via-brand-700 to-brand-800 rounded-2xl p-6 lg:p-8 mb-8 text-white">
+    {{-- Decorative circles --}}
+    <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+    <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-white/5 rounded-full blur-xl"></div>
+    
+    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-            <h1 class="text-3xl font-bold mb-2">Selamat Datang, {{ Auth::user()->name }}! 👋</h1>
-            <p class="text-emerald-100 text-lg opacity-90">
-                Sistem Manajemen Konten BPBD Lampung Barat siap digunakan.
-            </p>
+            <p class="text-brand-200 text-sm font-medium mb-1">Selamat datang kembali 👋</p>
+            <h1 class="text-2xl lg:text-3xl font-bold tracking-tight">{{ Auth::user()->name }}</h1>
+            <p class="text-brand-200/80 text-sm mt-1">Kelola konten website BPBD Lampung Barat dari sini.</p>
         </div>
-        <div class="hidden md:block">
-            <span class="bg-white/20 backdrop-blur-md border border-white/20 px-4 py-2 rounded-xl text-sm font-medium">
-                <i class="far fa-calendar-alt mr-2"></i> {{ date('l, d F Y') }}
-            </span>
+        <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-white/10">
+            <i class="far fa-calendar text-brand-200 text-sm"></i>
+            <span class="text-sm font-medium">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</span>
         </div>
     </div>
 </div>
 
-{{-- 2. Statistik Grid --}}
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+{{-- STAT CARDS --}}
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
     
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
-        <div class="flex justify-between items-start">
-            <div>
-                <p class="text-sm font-medium text-gray-500 mb-1">Total Berita</p>
-                <h3 class="text-3xl font-bold text-gray-800 group-hover:text-emerald-600 transition-colors">
-                    {{ $jumlah_berita ?? 0 }}
-                </h3>
+    {{-- Berita --}}
+    <div class="group bg-white rounded-xl p-5 border border-gray-100 hover:border-emerald-200 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-newspaper text-lg"></i>
             </div>
-            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                <i class="fas fa-newspaper text-xl"></i>
-            </div>
+            <span class="text-xs font-medium text-emerald-500 bg-emerald-50 px-2 py-1 rounded-full">Artikel</span>
         </div>
+        <h3 class="text-3xl font-bold text-gray-900 tracking-tight">{{ $jumlah_berita ?? 0 }}</h3>
+        <p class="text-xs text-gray-400 mt-1 font-medium">Total Berita</p>
     </div>
 
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
-        <div class="flex justify-between items-start">
-            <div>
-                <p class="text-sm font-medium text-gray-500 mb-1">Dokumen Publik</p>
-                <h3 class="text-3xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors">
-                    {{ $jumlah_dokumen ?? 0 }}
-                </h3>
+    {{-- Dokumen --}}
+    <div class="group bg-white rounded-xl p-5 border border-gray-100 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-500/5 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-file-alt text-lg"></i>
             </div>
-            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <i class="fas fa-file-alt text-xl"></i>
-            </div>
+            <span class="text-xs font-medium text-blue-500 bg-blue-50 px-2 py-1 rounded-full">Arsip</span>
         </div>
+        <h3 class="text-3xl font-bold text-gray-900 tracking-tight">{{ $jumlah_dokumen ?? 0 }}</h3>
+        <p class="text-xs text-gray-400 mt-1 font-medium">Total Dokumen</p>
     </div>
 
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
-        <div class="flex justify-between items-start">
-            <div>
-                <p class="text-sm font-medium text-gray-500 mb-1">Data Pegawai</p>
-                <h3 class="text-3xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">
-                    {{ $jumlah_pegawai ?? 0 }}
-                </h3>
+    {{-- Pegawai --}}
+    <div class="group bg-white rounded-xl p-5 border border-gray-100 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-500/5 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-users text-lg"></i>
             </div>
-            <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                <i class="fas fa-users text-xl"></i>
-            </div>
+            <span class="text-xs font-medium text-violet-500 bg-violet-50 px-2 py-1 rounded-full">SDM</span>
         </div>
+        <h3 class="text-3xl font-bold text-gray-900 tracking-tight">{{ $jumlah_pegawai ?? 0 }}</h3>
+        <p class="text-xs text-gray-400 mt-1 font-medium">Total Pegawai</p>
     </div>
 
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
-        <div class="flex justify-between items-start">
-            <div>
-                <p class="text-sm font-medium text-gray-500 mb-1">Galeri Foto/Video</p>
-                <h3 class="text-3xl font-bold text-gray-800 group-hover:text-orange-600 transition-colors">
-                    {{ $jumlah_galeri ?? 0 }}
-                </h3>
+    {{-- Galeri --}}
+    <div class="group bg-white rounded-xl p-5 border border-gray-100 hover:border-amber-200 hover:shadow-lg hover:shadow-amber-500/5 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-images text-lg"></i>
             </div>
-            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors">
-                <i class="fas fa-images text-xl"></i>
-            </div>
+            <span class="text-xs font-medium text-amber-500 bg-amber-50 px-2 py-1 rounded-full">Media</span>
         </div>
+        <h3 class="text-3xl font-bold text-gray-900 tracking-tight">{{ $jumlah_galeri ?? 0 }}</h3>
+        <p class="text-xs text-gray-400 mt-1 font-medium">Total Galeri</p>
     </div>
 </div>
 
-{{-- 3. Layout Bawah: Shortcut & Preview --}}
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    
-    {{-- Kolom Kiri: Aksi Cepat --}}
-    <div class="lg:col-span-1">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 h-full">
-            <h3 class="font-bold text-gray-800 mb-6 flex items-center gap-2">
-                <i class="fas fa-bolt text-amber-500"></i> Aksi Cepat
-            </h3>
-            
-            <div class="space-y-4">
-                <a href="{{ route('admin.berita.create') }}" class="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-emerald-50 border border-transparent hover:border-emerald-200 transition-all group">
-                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
-                        <i class="fas fa-pen"></i>
-                    </div>
-                    <div>
-                        <h5 class="font-bold text-gray-800 text-sm">Tulis Berita Baru</h5>
-                        <p class="text-xs text-gray-500">Posting kegiatan terbaru</p>
-                    </div>
-                    <i class="fas fa-chevron-right ml-auto text-gray-300 group-hover:text-emerald-500"></i>
-                </a>
-
-                <a href="{{ route('admin.dokumen.create') }}" class="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-blue-50 border border-transparent hover:border-blue-200 transition-all group">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                    </div>
-                    <div>
-                        <h5 class="font-bold text-gray-800 text-sm">Upload Dokumen</h5>
-                        <p class="text-xs text-gray-500">Arsip regulasi & laporan</p>
-                    </div>
-                    <i class="fas fa-chevron-right ml-auto text-gray-300 group-hover:text-blue-500"></i>
-                </a>
-
-                <a href="{{ route('admin.pegawai.index') }}" class="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-indigo-50 border border-transparent hover:border-indigo-200 transition-all group">
-                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition-colors">
-                        <i class="fas fa-user-plus"></i>
-                    </div>
-                    <div>
-                        <h5 class="font-bold text-gray-800 text-sm">Kelola Pegawai</h5>
-                        <p class="text-xs text-gray-500">Update data SDM</p>
-                    </div>
-                    <i class="fas fa-chevron-right ml-auto text-gray-300 group-hover:text-indigo-500"></i>
-                </a>
-            </div>
+{{-- QUICK ACTIONS --}}
+<div class="bg-white rounded-xl border border-gray-100 p-6">
+    <div class="flex items-center gap-2 mb-5">
+        <div class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center">
+            <i class="fas fa-bolt text-gray-400 text-sm"></i>
         </div>
+        <h3 class="text-base font-bold text-gray-900">Aksi Cepat</h3>
     </div>
 
-    {{-- Kolom Kanan: Preview (Misal: Berita Terakhir) --}}
-    <div class="lg:col-span-2">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 h-full">
-            <div class="flex items-center justify-between mb-6">
-                <h3 class="font-bold text-gray-800">Terbaru Diposting</h3>
-                <a href="{{ route('admin.berita.index') }}" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium">Lihat Semua</a>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        
+        <a href="{{ route('admin.berita.create') }}" class="group flex items-center gap-3 p-4 rounded-xl bg-gray-50/50 border border-gray-100 hover:border-emerald-200 hover:bg-emerald-50/50 transition-all duration-200">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                <i class="fas fa-pen-to-square"></i>
             </div>
+            <div>
+                <h4 class="font-semibold text-gray-800 text-sm">Tulis Berita</h4>
+                <p class="text-[11px] text-gray-400">Buat artikel baru</p>
+            </div>
+        </a>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="text-xs text-gray-400 uppercase tracking-wider border-b border-gray-100">
-                            <th class="pb-3 font-semibold">Judul Berita</th>
-                            <th class="pb-3 font-semibold">Tanggal</th>
-                            <th class="pb-3 font-semibold text-center">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-50">
-                        {{-- MOCKUP DATA (Nanti ganti loop dari controller) --}}
-                        {{-- @foreach($recent_news as $news) --}}
-                        <tr class="group hover:bg-gray-50/50 transition-colors">
-                            <td class="py-3 pr-4">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg bg-gray-200 overflow-hidden">
-                                        <img src="{{ asset('aset/slider-1.jpg') }}" class="w-full h-full object-cover">
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-bold text-gray-800 line-clamp-1">BPBD Gelar Simulasi Gempa Bumi</p>
-                                        <p class="text-xs text-gray-500">Penulis: Admin</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="py-3 text-sm text-gray-600 whitespace-nowrap">
-                                20 Nov 2025
-                            </td>
-                            <td class="py-3 text-center">
-                                <span class="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">
-                                    Published
-                                </span>
-                            </td>
-                        </tr>
-                        <tr class="group hover:bg-gray-50/50 transition-colors">
-                            <td class="py-3 pr-4">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg bg-gray-200 overflow-hidden">
-                                        <img src="{{ asset('aset/slider-2.jpg') }}" class="w-full h-full object-cover">
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-bold text-gray-800 line-clamp-1">Peringatan Dini Cuaca Ekstrem</p>
-                                        <p class="text-xs text-gray-500">Penulis: Admin</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="py-3 text-sm text-gray-600 whitespace-nowrap">
-                                19 Nov 2025
-                            </td>
-                            <td class="py-3 text-center">
-                                <span class="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">
-                                    Published
-                                </span>
-                            </td>
-                        </tr>
-                        {{-- @endforeach --}}
-                    </tbody>
-                </table>
+        <a href="{{ route('admin.dokumen.create') }}" class="group flex items-center gap-3 p-4 rounded-xl bg-gray-50/50 border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all duration-200">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                <i class="fas fa-cloud-arrow-up"></i>
             </div>
-        </div>
+            <div>
+                <h4 class="font-semibold text-gray-800 text-sm">Upload Dokumen</h4>
+                <p class="text-[11px] text-gray-400">Arsip laporan baru</p>
+            </div>
+        </a>
+
+        <a href="{{ route('admin.gallery.create') }}" class="group flex items-center gap-3 p-4 rounded-xl bg-gray-50/50 border border-gray-100 hover:border-amber-200 hover:bg-amber-50/50 transition-all duration-200">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                <i class="fas fa-camera"></i>
+            </div>
+            <div>
+                <h4 class="font-semibold text-gray-800 text-sm">Tambah Galeri</h4>
+                <p class="text-[11px] text-gray-400">Foto & video kegiatan</p>
+            </div>
+        </a>
+
     </div>
-
 </div>
 
 @endsection

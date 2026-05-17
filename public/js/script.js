@@ -88,40 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
         setInterval(slideNext, 3000);
     }
 
-     // --- FUNGSI UNTUK WIDGET GEMPA BUMI (MENGGUNAKAN API YANG BENAR) ---
-    async function fetchGempaData() {
-        const widget = document.getElementById('gempa-widget');
-        if (!widget) return;
-        
-        // Ini adalah alamat API yang benar
-        const apiUrl = 'https://data.bmkg.go.id/DataMKG/TEWS/gempabumi-terkini.json';
-        
-        try {
-            const response = await fetch(apiUrl);
-            if (!response.ok) throw new Error('Data gempa tidak dapat diakses');
-            
-            const data = await response.json();
-            const gempa = data.Infogempa.gempa;
-            
-            widget.innerHTML = `
-                <a href="https://www.bmkg.go.id/gempabumi/gempabumi-terkini.bmkg" target="_blank">
-                    <img src="https://data.bmkg.go.id/DataMKG/TEWS/${gempa.Shakemap}" alt="Peta Gempa" class="gempa-map">
-                </a>
-                <div class="gempa-details">
-                    <p><strong>Waktu:</strong> ${gempa.Tanggal}, ${gempa.Jam}</p>
-                    <p><strong>Magnitudo:</strong> ${gempa.Magnitude} SR</p>
-                    <p><strong>Kedalaman:</strong> ${gempa.Kedalaman}</p>
-                    <p><strong>Lokasi:</strong> ${gempa.Wilayah}</p>
-                </div>
-            `;
-        } catch (error) {
-            widget.innerHTML = '<p class="loading-text">Gagal memuat data gempa. Silakan coba lagi nanti.</p>';
-            console.error(error);
-        }
-    }
-
-    // Panggil fungsi untuk mengambil data gempa
-    fetchGempaData();
+    // Gempa data is handled by monitoring-gempa.js — removed duplicate here to prevent race condition
 });
 
 // === FUNGSI BARU UNTUK SIDEBAR ADMIN RESPONSIVE ===

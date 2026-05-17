@@ -1,133 +1,129 @@
 @extends('layouts.app')
-
-@section('title', 'Hubungi Kami')
-
+@section('title', 'Kontak Kami')
 @section('content')
 
-<section class="relative bg-gradient-to-br from-emerald-900 via-teal-900 to-cyan-900 py-20 md:py-28 overflow-hidden">
-    <div class="absolute inset-0 z-0">
-        <img src="{{ asset('aset/slider-2.jpg') }}" alt="Contact BPBD" class="w-full h-full object-cover opacity-20 mix-blend-overlay">
-        <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/90 to-transparent"></div>
-    </div>
-
-    <div class="absolute top-0 right-0 w-64 h-64 bg-teal-500/20 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-10 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl"></div>
-
-    <div class="container mx-auto px-4 relative z-10 text-center">
-        <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wider uppercase mb-4">
-            Layanan Masyarakat
-        </span>
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Hubungi Kami</h1>
-        <p class="text-emerald-100 text-lg max-w-2xl mx-auto leading-relaxed">
-            Kami siap menerima laporan, pertanyaan, serta masukan Anda demi pelayanan penanggulangan bencana yang lebih baik.
-        </p>
+<section class="page-title-section" style="background-image: linear-gradient(135deg, rgba(15,27,45,0.8), rgba(30,58,95,0.6)), url('{{ asset('aset/slider-2.jpg') }}');">
+    <div class="container">
+        <h1>Hubungi Kami</h1>
+        <p>Kami siap menerima laporan, pertanyaan, dan masukan dari Anda 24 jam.</p>
     </div>
 </section>
 
-<section class="py-16 md:py-24 bg-slate-50 relative">
-    <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            
-            <div class="space-y-8">
-                
-                <div>
-                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Informasi Kontak</h2>
-                    <p class="text-gray-600">Silakan kunjungi kantor kami atau hubungi melalui saluran resmi di bawah ini.</p>
-                </div>
+<section class="page-content-section">
+    <div class="container">
+        <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: flex-start;">
 
-                <div class="space-y-6">
-                    <div class="flex items-start gap-4 group">
-                        <div class="flex-shrink-0 w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                            <i class="fas fa-map-marker-alt text-xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900">Alamat Kantor</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mt-1">
-                                Way Mengaku, Balik Bukit,<br>Kabupaten Lampung Barat, Lampung
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 group">
-                        <div class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 group-hover:bg-red-600 group-hover:text-white transition-all duration-300 shadow-sm animate-pulse">
-                            <i class="fas fa-phone-alt text-xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900">Pusdalops (Darurat 24/7)</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mt-1">
-                                (0728) 123-456
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 group">
-                        <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                            <i class="fas fa-envelope text-xl"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900">Email Resmi</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed mt-1">
-                                kontak@bpbd.lambar.go.id
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative rounded-3xl overflow-hidden shadow-lg border-4 border-white h-80 w-full group">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d810.7437678466487!2d104.05864447025634!3d-5.018062795822504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e478f1c90763ed1%3A0x5aaf8c45a40f3f92!2sBPBD%20KAB.%20LAMPUNG%20BARAT!5e1!3m2!1sen!2sid!4v1763579580572!5m2!1sen!2sid" 
-                        class="w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy">
-                    </iframe>
+            {{-- Kolom Kiri: Info Kontak & Peta --}}
+            <div class="animate-on-scroll">
+                <div class="main-content" style="margin-bottom:1.5rem;">
+                    <h2><i class="fas fa-info-circle" style="color:var(--accent-blue);margin-right:0.5rem;"></i>Informasi Kontak</h2>
                     
-                    <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-4 py-2 rounded-xl shadow-md text-xs font-bold text-gray-700 pointer-events-none">
-                        <i class="fas fa-location-arrow text-emerald-500 mr-1"></i> Lokasi Kami
+                    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+                        <div style="display:flex; align-items:flex-start; gap:1rem; padding:1rem; background:var(--bg-section); border-radius:10px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent-orange),var(--accent-orange-hover));display:flex;align-items:center;justify-content:center;color:white;flex-shrink:0;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <strong style="font-size:0.9rem;">Alamat Kantor</strong>
+                                <p style="font-size:0.88rem; color:#64748b; margin-top:0.25rem;">Jl. Mawar No. 5, Way Mengaku, Kecamatan Balik Bukit, Liwa, Kabupaten Lampung Barat</p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; align-items:flex-start; gap:1rem; padding:1rem; background:var(--bg-section); border-radius:10px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-blue-light));display:flex;align-items:center;justify-content:center;color:white;flex-shrink:0;">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <strong style="font-size:0.9rem;">Kontak Darurat (24 Jam)</strong>
+                                <p style="font-size:0.88rem; color:#64748b; margin-top:0.25rem;">
+                                    <a href="tel:08117287288" style="color:var(--accent-orange); font-weight:600;">08117287288</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; align-items:flex-start; gap:1rem; padding:1rem; background:var(--bg-section); border-radius:10px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent-orange),var(--accent-orange-hover));display:flex;align-items:center;justify-content:center;color:white;flex-shrink:0;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <strong style="font-size:0.9rem;">Email Resmi</strong>
+                                <p style="font-size:0.88rem; color:#64748b; margin-top:0.25rem;">
+                                    <a href="mailto:pusdalops.lambar@gmail.com" style="color:var(--accent-blue);">pusdalops.lambar@gmail.com</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; align-items:flex-start; gap:1rem; padding:1rem; background:var(--bg-section); border-radius:10px;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg, #E4405F, #fd1d1d);display:flex;align-items:center;justify-content:center;color:white;flex-shrink:0;">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div>
+                                <strong style="font-size:0.9rem;">Instagram</strong>
+                                <p style="font-size:0.88rem; color:#64748b; margin-top:0.25rem;">
+                                    <a href="https://www.instagram.com/pusdalops.pb.bpbd_lambar" target="_blank" style="color:var(--accent-orange);">@pusdalops.pb.bpbd_lambar</a>
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <div class="main-content" style="padding:0; overflow:hidden;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d810.7437678466487!2d104.05864447025634!3d-5.018062795822504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e478f1c90763ed1%3A0x5aaf8c45a40f3f92!2sBPBD%20KAB.%20LAMPUNG%20BARAT!5e1!3m2!1sen!2sid!4v1763579580572!5m2!1sen!2sid" width="100%" height="300" style="border:0; display:block;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
             </div>
 
-            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-gray-100 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -mr-10 -mt-10 z-0"></div>
+            {{-- Kolom Kanan: Form Kontak --}}
+            <div class="main-content animate-on-scroll">
+                <h2><i class="fas fa-paper-plane" style="color:var(--accent-orange);margin-right:0.5rem;"></i>Kirim Pesan Langsung</h2>
+                <p style="color:#64748b; font-size:0.9rem; margin-bottom:1.5rem;">Pesan Anda akan dikirim langsung ke email BPBD Lampung Barat. Kami akan merespons secepatnya.</p>
                 
-                <div class="relative z-10">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Kirim Pesan Langsung</h3>
-                    
-                    <form action="#" method="POST" class="space-y-6">
-                        @csrf
-                        
-                        <div>
-                            <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap</label>
-                            <input type="text" id="name" name="name" required 
-                                class="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 transition-all duration-300 outline-none"
-                                placeholder="Masukkan nama anda">
-                        </div>
+                <form id="contactForm" onsubmit="return sendEmail(event)">
+                    {{-- Hidden field untuk EmailJS --}}
+                    <input type="hidden" name="to_email" value="eristkha@gmail.com">
 
-                        <div>
-                            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Alamat Email</label>
-                            <input type="email" id="email" name="email" required 
-                                class="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 transition-all duration-300 outline-none"
-                                placeholder="contoh@email.com">
-                        </div>
+                    <div style="margin-bottom: 1.25rem;">
+                        <label for="contact-name" style="display: block; font-weight: 600; margin-bottom: 0.4rem; font-size:0.9rem;">Nama Lengkap</label>
+                        <input type="text" id="contact-name" name="from_name" required placeholder="Masukkan nama lengkap Anda" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem; transition: all 0.3s; outline:none; background:white;" onfocus="this.style.borderColor='var(--accent-blue)';this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.1)'" onblur="this.style.borderColor='var(--border-color)';this.style.boxShadow='none'">
+                    </div>
 
-                        <div>
-                            <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Pesan Anda</label>
-                            <textarea id="message" name="message" rows="5" required 
-                                class="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 transition-all duration-300 outline-none resize-none"
-                                placeholder="Tuliskan laporan atau pertanyaan anda disini..."></textarea>
-                        </div>
+                    <div style="margin-bottom: 1.25rem;">
+                        <label for="contact-email" style="display: block; font-weight: 600; margin-bottom: 0.4rem; font-size:0.9rem;">Alamat Email</label>
+                        <input type="email" id="contact-email" name="from_email" required placeholder="contoh@email.com" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem; transition: all 0.3s; outline:none; background:white;" onfocus="this.style.borderColor='var(--accent-blue)';this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.1)'" onblur="this.style.borderColor='var(--border-color)';this.style.boxShadow='none'">
+                    </div>
 
-                        <button type="submit" class="w-full group relative overflow-hidden rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-8 py-4 text-white shadow-lg shadow-emerald-500/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
-                            <div class="relative flex items-center justify-center gap-2 font-bold tracking-wide">
-                                <span>Kirim Pesan</span>
-                                <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                                </svg>
-                            </div>
-                        </button>
-                    </form>
+                    <div style="margin-bottom: 1.25rem;">
+                        <label for="contact-subject" style="display: block; font-weight: 600; margin-bottom: 0.4rem; font-size:0.9rem;">Subjek</label>
+                        <input type="text" id="contact-subject" name="subject" required placeholder="Subjek pesan" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem; transition: all 0.3s; outline:none; background:white;" onfocus="this.style.borderColor='var(--accent-blue)';this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.1)'" onblur="this.style.borderColor='var(--border-color)';this.style.boxShadow='none'">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="contact-message" style="display: block; font-weight: 600; margin-bottom: 0.4rem; font-size:0.9rem;">Pesan Anda</label>
+                        <textarea id="contact-message" name="message" rows="5" required placeholder="Tulis pesan Anda di sini..." style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem; resize: vertical; transition: all 0.3s; outline:none; background:white;" onfocus="this.style.borderColor='var(--accent-blue)';this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.1)'" onblur="this.style.borderColor='var(--border-color)';this.style.boxShadow='none'"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="news-button" style="border: none; cursor: pointer; width:100%; text-align:center; padding:0.85rem; font-size:0.95rem; border-radius:10px; position:relative;">
+                        <span id="btnText"><i class="fas fa-paper-plane" style="margin-right:0.5rem;"></i> Kirim Pesan</span>
+                        <span id="btnLoading" style="display:none;"><i class="fas fa-spinner fa-spin" style="margin-right:0.5rem;"></i> Mengirim...</span>
+                    </button>
+                </form>
+
+                {{-- Success State --}}
+                <div id="formSuccess" style="display:none; padding:1.5rem; background:linear-gradient(135deg,#ecfdf5,#d1fae5); border:1px solid #6ee7b7; border-radius:12px; margin-top:1rem; text-align:center;">
+                    <div style="width:56px;height:56px;border-radius:50%;background:#10b981;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;">
+                        <i class="fas fa-check" style="color:white; font-size:1.5rem;"></i>
+                    </div>
+                    <p style="color:#065f46; font-weight:700; font-size:1.05rem;">Pesan Berhasil Dikirim!</p>
+                    <p style="color:#047857; font-size:0.88rem; margin-top:0.4rem;">Terima kasih telah menghubungi kami. Tim BPBD akan merespons pesan Anda secepatnya.</p>
+                    <button onclick="resetForm()" style="margin-top:1rem; padding:0.6rem 1.5rem; border:1px solid #6ee7b7; border-radius:8px; background:white; color:#065f46; font-weight:600; font-size:0.85rem; cursor:pointer; font-family:'Inter',sans-serif;">
+                        <i class="fas fa-redo" style="margin-right:0.4rem;"></i> Kirim Pesan Lagi
+                    </button>
+                </div>
+
+                {{-- Error State --}}
+                <div id="formError" style="display:none; padding:1rem; background:#fef2f2; border:1px solid #fca5a5; border-radius:10px; margin-top:1rem; text-align:center;">
+                    <i class="fas fa-exclamation-circle" style="color:#dc2626; font-size:1.25rem; margin-bottom:0.5rem;"></i>
+                    <p style="color:#991b1b; font-weight:600;">Gagal mengirim pesan.</p>
+                    <p id="errorDetail" style="color:#b91c1c; font-size:0.85rem; margin-top:0.25rem;"></p>
                 </div>
             </div>
 
@@ -136,3 +132,100 @@
 </section>
 
 @endsection
+
+@push('scripts')
+{{-- EmailJS SDK --}}
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+    // ===================================================================
+    // KONFIGURASI EMAIL JS
+    // ===================================================================
+    // Untuk mengaktifkan pengiriman email langsung, ikuti langkah berikut:
+    // 1. Buat akun gratis di https://www.emailjs.com/
+    // 2. Tambahkan Email Service (Gmail) dan catat SERVICE_ID
+    // 3. Buat Email Template dengan variabel: @{{ from_name }}, @{{ from_email }}, @{{ subject }}, @{{ message }}, @{{ to_email }}
+    // 4. Ambil Public Key dari Account > API Keys
+    // 5. Isi 3 nilai di bawah ini:
+    // ===================================================================
+    const EMAILJS_PUBLIC_KEY  = '';  // Contoh: 'abc123xyz'
+    const EMAILJS_SERVICE_ID  = '';  // Contoh: 'service_bpbd'
+    const EMAILJS_TEMPLATE_ID = '';  // Contoh: 'template_kontak'
+    
+    // Email tujuan untuk uji coba
+    const TARGET_EMAIL = 'eristkha@gmail.com';
+
+    // Inisialisasi EmailJS jika key tersedia
+    if (EMAILJS_PUBLIC_KEY) {
+        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+
+    function sendEmail(e) {
+        e.preventDefault();
+        
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoading = document.getElementById('btnLoading');
+        const formSuccess = document.getElementById('formSuccess');
+        const formError = document.getElementById('formError');
+
+        // Reset states
+        formError.style.display = 'none';
+
+        // Jika EmailJS belum dikonfigurasi, gunakan mailto sebagai fallback
+        if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+
+            const body = `Nama: ${name}%0AEmail Pengirim: ${email}%0A%0A${message}`;
+            const mailtoLink = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
+            
+            window.location.href = mailtoLink;
+            
+            form.style.display = 'none';
+            formSuccess.style.display = 'block';
+            return false;
+        }
+
+        // Tampilkan loading state
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline';
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+
+        // Kirim via EmailJS
+        emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+            .then(function() {
+                // Sukses
+                form.style.display = 'none';
+                formSuccess.style.display = 'block';
+            })
+            .catch(function(error) {
+                // Error
+                console.error('EmailJS Error:', error);
+                formError.style.display = 'block';
+                document.getElementById('errorDetail').textContent = 
+                    'Silakan coba lagi atau hubungi kami langsung via telepon.';
+            })
+            .finally(function() {
+                // Reset button
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+            });
+
+        return false;
+    }
+
+    function resetForm() {
+        const form = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        form.reset();
+        form.style.display = 'block';
+        formSuccess.style.display = 'none';
+    }
+</script>
+@endpush

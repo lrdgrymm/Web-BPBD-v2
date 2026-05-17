@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Dokumen;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage; // Penting untuk mengelola file
+use Illuminate\Support\Facades\Storage;
 
 class DokumenController extends Controller
 {
@@ -34,23 +34,23 @@ class DokumenController extends Controller
         $request->validate([
             'nama_dokumen' => 'required|string|max:255',
             'kategori' => 'required|string|max:100',
-            'file' => 'required|file|mimes:pdf,doc,docx,xls,xlsx|max:5120', // Maks 5MB
+            'file' => 'required|file|mimes:pdf,doc,docx,xls,xlsx|max:5120',
         ]);
 
-        // Upload file ke storage/app/public/dokumen
-        $path = $request->file('file')->store('public/dokumen');
+        // Upload file ke storage/app/public/dokumen (disk 'public')
+        $path = $request->file('file')->store('dokumen', 'public');
 
         Dokumen::create([
             'nama_dokumen' => $request->nama_dokumen,
             'kategori' => $request->kategori,
-            'file_path' => basename($path), // Kita hanya simpan nama filenya
+            'file_path' => $path, // Simpan full relative path: dokumen/namafile.pdf
         ]);
 
         return redirect()->route('admin.dokumen.index')->with('success', 'Dokumen berhasil di-upload.');
     }
 
     /**
-     * Menampilkan form untuk mengedit dokumen. (Fitur Tambahan)
+     * Menampilkan form untuk mengedit dokumen.
      */
     public function edit(Dokumen $dokumen)
     {
@@ -58,25 +58,26 @@ class DokumenController extends Controller
     }
 
     /**
-     * Memperbarui data dokumen di database. (Fitur Tambahan)
+     * Memperbarui data dokumen di database.
      */
     public function update(Request $request, Dokumen $dokumen)
     {
         $request->validate([
             'nama_dokumen' => 'required|string|max:255',
             'kategori' => 'required|string|max:100',
-            'file' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx|max:5120', // File tidak wajib saat update
+            'file' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx|max:5120',
         ]);
 
         $filePath = $dokumen->file_path;
         if ($request->hasFile('file')) {
             // Hapus file lama jika ada
-            Storage::delete('public/dokumen/' . $dokumen->file_path);
+            if ($dokumen->file_path && Storage::disk('public')->exists($dokumen->file_path)) {
+                Storage::disk('public')->delete($dokumen->file_path);
+            }
             // Upload file baru
-            $newPath = $request->file('file')->store('public/dokumen');
-            $filePath = basename($newPath);
+            $filePath = $request->file('file')->store('dokumen', 'public');
         }
-        
+
         $dokumen->update([
             'nama_dokumen' => $request->nama_dokumen,
             'kategori' => $request->kategori,
@@ -98,9 +99,9 @@ class DokumenController extends Controller
                 ->with('error', 'Dokumen tidak ditemukan di database.');
         }
 
-        // hapus file
-        if ($dokumen->file_path && Storage::exists('public/dokumen/'.$dokumen->file_path)) {
-            Storage::delete('public/dokumen/'.$dokumen->file_path);
+        // hapus file dari disk public
+        if ($dokumen->file_path && Storage::disk('public')->exists($dokumen->file_path)) {
+            Storage::disk('public')->delete($dokumen->file_path);
         }
 
         // hapus data
@@ -110,14 +111,13 @@ class DokumenController extends Controller
             ->with('success', 'Dokumen berhasil dihapus.');
     }
 
-
-
+    /**
+     * Download dokumen (untuk admin).
+     */
     public function download(Dokumen $dokumen)
     {
-        $filePath = 'public/dokumen/' . $dokumen->file_path;
-
-        if (Storage::exists($filePath)) {
-            return Storage::download($filePath, $dokumen->nama_dokumen);
+        if (Storage::disk('public')->exists($dokumen->file_path)) {
+            return Storage::disk('public')->download($dokumen->file_path, $dokumen->nama_dokumen);
         }
 
         return redirect()->back()->with('error', 'File tidak ditemukan.');

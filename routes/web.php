@@ -9,10 +9,11 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BeritaController as PublicBeritaController;
 use App\Http\Controllers\GalleryController as PublicGalleryController;
 use App\Http\Controllers\InformasiController;
+use App\Http\Controllers\DokumenController as PublicDokumenController;
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\BeritaController as AdminBeritaController;
-use App\Http\Controllers\Admin\DokumenController;
+use App\Http\Controllers\Admin\DokumenController as AdminDokumenController;
 use App\Http\Controllers\Admin\PegawaiController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 
@@ -57,7 +58,8 @@ Route::get('/informasi/dokumen', [InformasiController::class, 'dokumenIndex'])->
 Route::get('/kontak', function () { return view('kontak'); });
 Route::get('/pelayanan-publik', function () { return view('pelayanan-publik'); });
 
-
+// Route khusus Download Dokumen Publik (Penting!)
+Route::get('/dokumen/download/{id}', [PublicDokumenController::class, 'downloadPublic'])->name('dokumen.public.download');
 /*
 |--------------------------------------------------------------------------
 | ROUTE AREA ADMIN & AUTENTIKASI
@@ -77,10 +79,11 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('berita', AdminBeritaController::class)->parameters([
             'berita' => 'beritaAdmin'
         ]);
-        Route::resource('dokumen', DokumenController::class);
+        Route::get('dokumen/{dokumen}/download', [AdminDokumenController::class, 'download'])->name('dokumen.download');
+        Route::resource('dokumen', AdminDokumenController::class);
         Route::resource('pegawai', PegawaiController::class);
         Route::resource('gallery', AdminGalleryController::class);
-        Route::get('dokumen/{dokumen}/download', [DokumenController::class, 'download'])->name('dokumen.download');
+
     });
 });
 

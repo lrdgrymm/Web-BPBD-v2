@@ -1,87 +1,308 @@
-.gempa-content {
+/* ============================================= */
+/* === MONITORING GEMPA — Modern & User-Friendly */
+/* ============================================= */
+
+.gempa-card-modern {
     padding: 0;
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
 }
 
-.data-item {
+/* ---- Magnitude Header ---- */
+.gempa-mag-header {
     display: flex;
-    justify-content: space-between;
-    padding: 10px 0; /* Padding lebih kecil untuk widget */
-    border-bottom: 1px solid #e0e0e0;
-    font-size: 0.9em; /* Ukuran font lebih kecil untuk widget */
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.gempa-mag-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.gempa-mag-number {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.gempa-mag-unit {
+    font-size: 0.65rem;
+    font-weight: 600;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.gempa-mag-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.gempa-mag-label {
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.gempa-mag-time {
+    font-size: 0.82rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* ---- Info Grid ---- */
+.gempa-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.gempa-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.7rem;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+}
+
+.gempa-info-item:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.gempa-info-location {
+    grid-column: 1 / -1;
+}
+
+.gempa-info-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    font-size: 0.82rem;
+}
+
+.gempa-info-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.gempa-info-value {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1e293b;
     line-height: 1.4;
 }
 
-.data-item:last-child {
-    border-bottom: none;
+.gempa-info-sub {
+    display: block;
+    font-size: 0.78rem;
+    color: #64748b;
 }
 
-.data-item .label {
+/* ---- Tsunami Badge ---- */
+.gempa-tsunami-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
     font-weight: 700;
-    color: #555;
-    padding-right: 10px;
-}
-
-.data-item .value {
-    text-align: right;
-    font-weight: 500;
-}
-
-.magnitude {
-    font-size: 1.2em; /* Sedikit lebih besar dari teks biasa */
-    font-weight: 700;
-    color: #d9534f;
-}
-
-.tsunami {
-    margin-top: 15px;
-    padding: 10px;
-    border-radius: 8px;
-    font-weight: 700;
-    text-align: center;
-    background-color: #fcf8e3;
-    color: #8a6d3b;
-    border: 1px solid #faebcc;
-    font-size: 0.9em;
-}
-
-.tsunami.yes {
-    /* Jika berpotensi tsunami */
-    background-color: #f2dede;
-    color: #a94442;
-    border: 1px solid #ebccd1;
-}
-
-.shakemap {
-    margin-top: 15px;
+    font-size: 0.88rem;
     text-align: center;
 }
 
-.shakemap p {
-    margin-bottom: 5px;
-    font-weight: 700;
+.gempa-tsunami-no {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    color: #065f46;
+    border: 1px solid #6ee7b7;
 }
 
-.shakemap img {
-    max-width: 100%;
+.gempa-tsunami-yes {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    animation: tsunami-pulse 2s ease-in-out infinite;
+}
+
+@keyframes tsunami-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.12); }
+}
+
+/* ---- Shakemap Details (Collapsible) ---- */
+.gempa-shakemap-details {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gempa-shakemap-details summary {
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    user-select: none;
+    transition: all 0.2s;
+    list-style: none;
+}
+
+.gempa-shakemap-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.gempa-shakemap-details summary::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.65rem;
+    margin-left: auto;
+    transition: transform 0.3s;
+}
+
+.gempa-shakemap-details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.gempa-shakemap-details summary:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.gempa-shakemap-img {
+    padding: 0.75rem;
+}
+
+.gempa-shakemap-img img {
+    width: 100%;
     height: auto;
     border-radius: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s;
 }
 
-.gempa-footer {
-    text-align: center;
-    padding: 10px 0 0 0;
-    font-size: 0.8em;
-    color: #888;
-    background-color: #fff;
-    border-top: 1px solid #e0e0e0;
-    margin-top: 10px;
+.gempa-shakemap-img img:hover {
+    transform: scale(1.01);
 }
 
-.loading {
+/* ---- Footer ---- */
+.gempa-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.gempa-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: live-blink 1.5s ease-in-out infinite;
+}
+
+@keyframes live-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ---- Loading & Error States ---- */
+.gempa-loading {
     text-align: center;
-    padding: 40px 20px;
-    font-size: 1em;
-    color: #888;
+    padding: 3rem 1rem;
+    font-size: 0.92rem;
+    color: #94a3b8;
+}
+
+.gempa-error {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #dc2626;
+}
+
+.gempa-error i {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    opacity: 0.5;
+}
+
+.gempa-error p {
+    margin: 0;
+}
+
+.gempa-retry-btn {
+    margin-top: 0.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    color: #475569;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+}
+
+.gempa-retry-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+    .gempa-mag-circle {
+        width: 52px;
+        height: 52px;
+    }
+    .gempa-mag-number {
+        font-size: 1.3rem;
+    }
+    .gempa-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .gempa-info-location {
+        grid-column: 1;
+    }
 }

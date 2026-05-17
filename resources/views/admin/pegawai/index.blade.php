@@ -1,142 +1,77 @@
 @extends('layouts.admin')
-
-@section('title', 'Daftar Pegawai')
-
+@section('title', 'Direktori Pegawai')
+@section('subtitle', 'Kelola data ASN dan tenaga kontrak')
 @section('content')
 
-{{-- 1. HEADER & TOOLS --}}
-<div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
-    
-    {{-- Kiri: Judul --}}
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
     <div>
-        <h2 class="text-2xl font-bold text-gray-800">Direktori Pegawai</h2>
-        <p class="text-sm text-gray-500">Kelola data ASN dan Tenaga Kontrak.</p>
+        <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-violet-500 rounded-full"></span>
+            Direktori Pegawai
+        </h2>
+        <p class="text-sm text-gray-400 mt-1">{{ $pegawais->count() ?? 0 }} pegawai terdaftar</p>
     </div>
-
-    {{-- Kanan: Tombol Tambah & Search --}}
-    <div class="flex items-center gap-3">
-        <div class="relative hidden md:block">
-            <input type="text" placeholder="Cari nama atau NIP..." class="pl-9 pr-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 outline-none w-64 transition-all shadow-sm">
-            <i class="fas fa-search absolute left-3 top-3 text-gray-400 text-xs"></i>
-        </div>
-
-        <a href="{{ route('admin.pegawai.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 transition-all transform hover:scale-105">
-            <i class="fas fa-user-plus"></i>
-            <span>Tambah Pegawai</span>
-        </a>
-    </div>
+    <a href="{{ route('admin.pegawai.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-violet-500 hover:bg-violet-600 text-white text-sm font-semibold rounded-xl shadow-sm shadow-violet-500/25 hover:shadow-md hover:shadow-violet-500/30 transition-all duration-200">
+        <i class="fas fa-user-plus text-xs"></i> Tambah Pegawai
+    </a>
 </div>
 
-{{-- 2. NOTIFIKASI --}}
-@if(session('success'))
-    <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 flex items-center gap-3 shadow-sm animate-fade-in-down">
-        <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-check"></i>
-        </div>
-        <p class="font-medium">{{ session('success') }}</p>
-    </div>
-@endif
-
-{{-- 3. TABEL PEGAWAI --}}
-<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+<div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
     <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-            
-            {{-- Table Head --}}
+        <table class="w-full">
             <thead>
-                <tr class="bg-gray-50/50 border-b border-gray-100 text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                    <th class="px-6 py-4">Profil Pegawai</th>
-                    <th class="px-6 py-4">Jabatan</th>
-                    <th class="px-6 py-4 text-center">Aksi</th>
+                <tr class="border-b border-gray-100">
+                    <th class="text-left px-5 py-3.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Profil</th>
+                    <th class="text-left px-5 py-3.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider w-48">Jabatan</th>
+                    <th class="text-center px-5 py-3.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider w-28">Aksi</th>
                 </tr>
             </thead>
-
-            {{-- Table Body --}}
             <tbody class="divide-y divide-gray-50">
                 @forelse($pegawais as $pegawai)
-                    <tr class="group hover:bg-gray-50 transition-colors duration-200">
-                        
-                        {{-- Kolom Profil (Gabungan Foto, Nama, NIP) --}}
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-4">
-                                {{-- Avatar --}}
-                                <div class="flex-shrink-0 w-12 h-12 rounded-full border-2 border-white shadow-sm overflow-hidden bg-gray-100 group-hover:scale-105 transition-transform duration-300">
+                    <tr class="hover:bg-gray-50/50 transition-colors">
+                        <td class="px-5 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
                                     @if($pegawai->foto)
                                         <img src="{{ asset('storage/' . $pegawai->foto) }}" alt="{{ $pegawai->nama }}" class="w-full h-full object-cover">
                                     @else
-                                        {{-- Placeholder Avatar dari UI Avatars --}}
-                                        <img src="https://ui-avatars.com/api/?name={{ urlencode($pegawai->nama) }}&background=e0e7ff&color=4338ca" class="w-full h-full object-cover">
+                                        <img src="https://ui-avatars.com/api/?name={{ urlencode($pegawai->nama) }}&background=ede9fe&color=7c3aed&size=40" class="w-full h-full object-cover">
                                     @endif
                                 </div>
-
-                                {{-- Nama & NIP --}}
-                                <div>
-                                    <p class="text-sm font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">
-                                        {{ $pegawai->nama }}
-                                    </p>
-                                    <p class="text-xs text-gray-500 font-mono tracking-wide mt-0.5">
-                                        <i class="fas fa-id-badge mr-1 text-gray-400"></i> {{ $pegawai->nip }}
-                                    </p>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-semibold text-gray-800">{{ $pegawai->nama }}</p>
+                                    <p class="text-[11px] text-gray-400 font-mono"><i class="fas fa-id-badge mr-1 text-gray-300"></i>{{ $pegawai->nip }}</p>
                                 </div>
                             </div>
                         </td>
-
-                        {{-- Kolom Jabatan --}}
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                                {{ $pegawai->jabatan }}
-                            </span>
+                        <td class="px-5 py-4">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-violet-50 text-xs font-medium text-violet-600 border border-violet-100">{{ $pegawai->jabatan }}</span>
                         </td>
-
-                        {{-- Kolom Aksi --}}
-                        <td class="px-6 py-4 text-center">
-                            <div class="flex items-center justify-center gap-2">
-                                {{-- Edit --}}
-                                <a href="{{ route('admin.pegawai.edit', $pegawai) }}" 
-                                   class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white flex items-center justify-center transition-all shadow-sm" 
-                                   title="Edit Data">
-                                    <i class="fas fa-pencil-alt text-xs"></i>
+                        <td class="px-5 py-4">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <a href="{{ route('admin.pegawai.edit', $pegawai) }}" class="w-8 h-8 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-500 flex items-center justify-center transition-colors" title="Edit">
+                                    <i class="fas fa-pen text-xs"></i>
                                 </a>
-
-                                {{-- Hapus --}}
-                                <form action="{{ route('admin.pegawai.destroy', $pegawai->id) }}" method="POST" class="inline-block">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" 
-                                            class="w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all shadow-sm"
-                                            onclick="return confirm('Yakin ingin menghapus pegawai ini?\n\nNama: {{ $pegawai->nama }}')"
-                                            title="Hapus Pegawai">
-                                        <i class="fas fa-trash-alt text-xs"></i>
+                                <form action="{{ route('admin.pegawai.destroy', $pegawai->id) }}" method="POST" class="inline">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" onclick="return confirm('Hapus pegawai ini?\n\nNama: {{ $pegawai->nama }}')" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-red-400 hover:text-red-500 flex items-center justify-center transition-colors" title="Hapus">
+                                        <i class="fas fa-trash text-xs"></i>
                                     </button>
                                 </form>
                             </div>
                         </td>
                     </tr>
                 @empty
-                    {{-- Empty State --}}
                     <tr>
-                        <td colspan="3" class="px-6 py-12 text-center">
-                            <div class="flex flex-col items-center justify-center">
-                                <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
-                                    <i class="fas fa-user-tie text-2xl text-gray-300"></i>
-                                </div>
-                                <h3 class="text-lg font-bold text-gray-800">Data Pegawai Kosong</h3>
-                                <p class="text-gray-500 text-sm mt-1 mb-4">Belum ada data ASN atau tenaga kontrak.</p>
-                                <a href="{{ route('admin.pegawai.create') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 hover:underline">
-                                    + Tambah Pegawai Baru
-                                </a>
-                            </div>
+                        <td colspan="3" class="px-5 py-16 text-center">
+                            <div class="text-gray-300 mb-3"><i class="fas fa-user-slash text-4xl"></i></div>
+                            <p class="text-sm font-semibold text-gray-400">Belum ada data pegawai</p>
+                            <p class="text-xs text-gray-300 mt-1">Klik "Tambah Pegawai" untuk memulai.</p>
                         </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-
-    {{-- Pagination (Optional) --}}
-    {{-- <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex justify-end">
-        {{ $pegawais->links() }}
-    </div> --}}
 </div>
-
 @endsection
